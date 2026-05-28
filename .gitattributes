@@ -1,0 +1,16 @@
+# Normalize all text files to LF on commit, check out as LF
+* text=auto eol=lf
+
+# Explicitly declare common text types
+*.md   text eol=lf
+*.yaml text eol=lf
+*.yml  text eol=lf
+*.xml  text eol=lf
+*.txt  text eol=lf
+*.json text eol=lf
+
+# Binary files — never touch line endings or contents
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
