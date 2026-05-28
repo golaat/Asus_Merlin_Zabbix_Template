@@ -60,6 +60,7 @@ The main focus is on monitoring specific Asus WRT Merlin router items.
 
 | Name                   | Default Value   | Description |
 | ---------------------- | --------------- | ----------- |
+| {$ADGUARD.ENABLED}     | `1`             | Set to `0` at host level to disable the AdGuardHome Status Down alert *(7.0+ template only)* |
 | {$CONMON.QUALITY.WARN} | `90`            | Warn value in % for Conmon Line Quality trigger |
 | {$CPU.HIGH.TEMP}       | `79`            | High temperature threshold in °C |
 | {$CPU.TOP.TEMP}        | `82`            | Higher temperature threshold in °C |
@@ -67,9 +68,10 @@ The main focus is on monitoring specific Asus WRT Merlin router items.
 | {$IF.INTERNET}         | `ppp0`          | Internet connected interface. Change at host level if it is different for your device |
 | {$IF.WLTEMP2}          | `eth5`          | 2.4GHz wireless interface for temperature sensor. Check your router's interface |
 | {$IF.WLTEMP5}          | `eth6`          | Primary 5GHz wireless interface for temperature sensor. Check your router's interface |
-| {$IF.WLTEMP5.2}        |                 | Optional secondary 5GHz wireless interface *(7.0+ template only)*. Set at host level and enable the second 5GHz temperature item; leave empty (default) to keep it disabled |
-| {$WEB.PORT}            | `80`            | Define here your host HTTP/HTTPS port |
-| {$WEB.PROTOCOL}        | `http`          | Web protocol, HTTP or HTTPS, to monitor by TCP |
+| {$IF.WLTEMP5.2}        |                 | Optional secondary 5GHz wireless interface *(7.0+ template only)*. Set at host level to activate the second 5GHz temperature item and its alert; leave empty (default) to suppress the alert automatically |
+| {$NTP.ENABLED}         | `1`             | Set to `0` at host level to disable the NTP service is down alert *(7.0+ template only)* |
+| {$WEB.PORT}            | `80`            | Define here your host HTTP/HTTPS port. Set to `443` if using HTTPS |
+| {$WEB.PROTOCOL}        | `http`          | Service type for the `net.tcp.service.perf` check. Accepted values: `http` (default — verifies an HTTP response), `https` (TLS handshake — fails if the certificate is untrusted), `tcp` (raw TCP connection only — no protocol or certificate validation, recommended when the router uses a self-signed certificate) |
 
 <BR>
 
@@ -77,7 +79,7 @@ The main focus is on monitoring specific Asus WRT Merlin router items.
 
 | Name                             |
 | -------------------------------- |
-| AdGuard Home Status              |
+| AdGuardHome Status               |
 | Conmon CSV                       |
 | Conmon CSV: Conmon Jitter        |
 | Conmon CSV: Conmon Line Quality  |
@@ -123,7 +125,7 @@ The main focus is on monitoring specific Asus WRT Merlin router items.
 | NTP service is down              |
 | Web service is down              |
 | Wireless 2.4GHz high temperature |
-| Wireless 5.0Hz high temperature  |
+| Wireless 5.0GHz high temperature  |
 | Wireless 5.0GHz #2 high temperature *(7.0+ only)* |
 
 <BR>
@@ -131,13 +133,13 @@ The main focus is on monitoring specific Asus WRT Merlin router items.
 
 ### GRAPHS
 
-| Name                 |
-| -------------------- |
-| Conmon Response Time |
-| Memory WEBUI         |
-| NTPMerlin            |
-| Temperature          |
-| WEB x NTP Perfomance |
+| Name                  |
+| --------------------- |
+| Conmon Response Time  |
+| Memory WebUI          |
+| NTPMerlin             |
+| Temperature           |
+| WEB x NTP Performance |
 
 <BR>
 

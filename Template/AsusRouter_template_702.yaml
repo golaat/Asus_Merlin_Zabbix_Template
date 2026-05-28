@@ -183,7 +183,7 @@ zabbix_export:
               value: ntp
           triggers:
             - uuid: c56bb1450c6d45199de8e901142d393a
-              expression: 'max(/Asus Router by Zabbix Agent/net.udp.service.perf[ntp],#3)=0'
+              expression: 'max(/Asus Router by Zabbix Agent/net.udp.service.perf[ntp],#3)=0 and {$NTP.ENABLED}<>0'
               name: 'NTP service is down'
               opdata: '{ITEM.LASTVALUE}'
               priority: AVERAGE
@@ -389,7 +389,7 @@ zabbix_export:
               value: adguard
           triggers:
             - uuid: f2564318626546b08e3679bc775170d3
-              expression: 'last(/Asus Router by Zabbix Agent/system.run[/opt/etc/init.d/S99AdGuardHome check])<>1'
+              expression: 'last(/Asus Router by Zabbix Agent/system.run[/opt/etc/init.d/S99AdGuardHome check])<>1 and {$ADGUARD.ENABLED}<>0'
               name: 'AdGuardHome Status Down'
               priority: HIGH
               description: 'AdGuardHome is not up'
@@ -443,17 +443,16 @@ zabbix_export:
         - uuid: f1e2d3c4b5a647e28f9a0b1c2d3e4f5a
           name: 'Temperature Wireless 5.0GHz #2'
           key: 'system.run[wl -i {$IF.WLTEMP5.2} phy_tempsense | awk ''{print $1/2+20}'']'
-          status: DISABLED
           history: 7d
           value_type: FLOAT
           units: °C
-          description: 'Optional second 5.0GHz wireless radio temperature. Set {$IF.WLTEMP5.2} at host level and enable this item when a second 5GHz interface is present.'
+          description: 'Optional second 5.0GHz wireless radio temperature. Set {$IF.WLTEMP5.2} at host level to activate; leave empty (default) to suppress the alert.'
           tags:
             - tag: System
               value: temperature
           triggers:
             - uuid: a2b3c4d5e6f7481f9a0b1c2d3e4f5a6b
-              expression: 'avg(/Asus Router by Zabbix Agent/system.run[wl -i {$IF.WLTEMP5.2} phy_tempsense | awk ''{print $1/2+20}''],#3)>=65'
+              expression: 'avg(/Asus Router by Zabbix Agent/system.run[wl -i {$IF.WLTEMP5.2} phy_tempsense | awk ''{print $1/2+20}''],#3)>=65 and {$IF.WLTEMP5.2}<>""'
               recovery_mode: RECOVERY_EXPRESSION
               recovery_expression: 'avg(/Asus Router by Zabbix Agent/system.run[wl -i {$IF.WLTEMP5.2} phy_tempsense | awk ''{print $1/2+20}''],#3)<64'
               name: 'Wireless 5.0GHz #2 high temperature'
@@ -630,6 +629,12 @@ zabbix_export:
         - macro: '{$CONMON.QUALITY.WARN}'
           value: '90'
           description: 'Warn value in % for Conmon Line Quality trigger'
+        - macro: '{$ADGUARD.ENABLED}'
+          value: '1'
+          description: 'Set to 0 at host level to disable the AdGuardHome Status Down alert'
+        - macro: '{$NTP.ENABLED}'
+          value: '1'
+          description: 'Set to 0 at host level to disable the NTP service is down alert'
         - macro: '{$CPU.HIGH.TEMP}'
           value: '79'
           description: 'High temperature threshold in °C'
@@ -648,7 +653,7 @@ zabbix_export:
           value: eth6
           description: 'Primary 5GHz wireless interface for temperature sensor. Check your router''s interface'
         - macro: '{$IF.WLTEMP5.2}'
-          description: 'Optional secondary 5GHz wireless interface. Set at host level and enable the second 5GHz temperature item; leave empty (default) to keep it disabled'
+          description: 'Optional secondary 5GHz wireless interface. Set at host level; leave empty (default) to suppress the second 5GHz temperature trigger'
         - macro: '{$WEB.PORT}'
           value: '80'
           description: 'Define here your host HTTP/HTTPS port'
@@ -846,7 +851,7 @@ zabbix_export:
               value: ntp
           triggers:
             - uuid: d8ce40943d6741b79e9c41e490b5733d
-              expression: 'max(/Asus Router by Zabbix Agent active/net.udp.service.perf[ntp],#3)=0'
+              expression: 'max(/Asus Router by Zabbix Agent active/net.udp.service.perf[ntp],#3)=0 and {$NTP.ENABLED}<>0'
               name: 'NTP service is down'
               opdata: '{ITEM.LASTVALUE1}'
               priority: AVERAGE
@@ -1052,7 +1057,7 @@ zabbix_export:
               value: adguard
           triggers:
             - uuid: dc27a4efbc51480c9ea4bb09f7d5fffe
-              expression: 'last(/Asus Router by Zabbix Agent active/system.run[/opt/etc/init.d/S99AdGuardHome check])<>1'
+              expression: 'last(/Asus Router by Zabbix Agent active/system.run[/opt/etc/init.d/S99AdGuardHome check])<>1 and {$ADGUARD.ENABLED}<>0'
               name: 'AdGuardHome Status Down'
               priority: HIGH
               description: 'AdGuardHome is not up'
@@ -1109,17 +1114,16 @@ zabbix_export:
           name: 'Temperature Wireless 5.0GHz #2'
           type: ZABBIX_ACTIVE
           key: 'system.run[wl -i {$IF.WLTEMP5.2} phy_tempsense | awk ''{print $1/2+20}'']'
-          status: DISABLED
           history: 7d
           value_type: FLOAT
           units: °C
-          description: 'Optional second 5.0GHz wireless radio temperature. Set {$IF.WLTEMP5.2} at host level and enable this item when a second 5GHz interface is present.'
+          description: 'Optional second 5.0GHz wireless radio temperature. Set {$IF.WLTEMP5.2} at host level to activate; leave empty (default) to suppress the alert.'
           tags:
             - tag: System
               value: temperature
           triggers:
             - uuid: c4d5e6f7a8b9403b8c2d3e4f5a6b7c8d
-              expression: 'avg(/Asus Router by Zabbix Agent active/system.run[wl -i {$IF.WLTEMP5.2} phy_tempsense | awk ''{print $1/2+20}''],#3)>=65'
+              expression: 'avg(/Asus Router by Zabbix Agent active/system.run[wl -i {$IF.WLTEMP5.2} phy_tempsense | awk ''{print $1/2+20}''],#3)>=65 and {$IF.WLTEMP5.2}<>""'
               recovery_mode: RECOVERY_EXPRESSION
               recovery_expression: 'avg(/Asus Router by Zabbix Agent active/system.run[wl -i {$IF.WLTEMP5.2} phy_tempsense | awk ''{print $1/2+20}''],#3)<64'
               name: 'Wireless 5.0GHz #2 high temperature'
@@ -1302,6 +1306,12 @@ zabbix_export:
         - macro: '{$CONMON.QUALITY.WARN}'
           value: '90'
           description: 'Warn value in % for Conmon Line Quality trigger'
+        - macro: '{$ADGUARD.ENABLED}'
+          value: '1'
+          description: 'Set to 0 at host level to disable the AdGuardHome Status Down alert'
+        - macro: '{$NTP.ENABLED}'
+          value: '1'
+          description: 'Set to 0 at host level to disable the NTP service is down alert'
         - macro: '{$CPU.HIGH.TEMP}'
           value: '79'
           description: 'High temperature threshold in °C'
@@ -1320,7 +1330,7 @@ zabbix_export:
           value: eth6
           description: 'Primary 5GHz wireless interface for temperature sensor. Check your router''s interface'
         - macro: '{$IF.WLTEMP5.2}'
-          description: 'Optional secondary 5GHz wireless interface. Set at host level and enable the second 5GHz temperature item; leave empty (default) to keep it disabled'
+          description: 'Optional secondary 5GHz wireless interface. Set at host level; leave empty (default) to suppress the second 5GHz temperature trigger'
         - macro: '{$WEB.PORT}'
           value: '80'
           description: 'Define here your host HTTP/HTTPS port'
